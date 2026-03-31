@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+app.use(express.urlencoded({extended:true}));
 const mongoose = require("mongoose");
 const listing = require("./model/listing.js");
 const path = require("path");
@@ -20,11 +21,12 @@ const reviewController = require("./controllers/reviews.js");
 
 
 app.use(express.static(path.join(__dirname,"/public")));
-app.use(express.urlencoded({extended:true}));
 app.use(methodOverride("_method"));
+app.use("/uploads", express.static("uploads"));
 app.engine("ejs", ejsMate);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname,"views"));
+
 
 const sessionOptions = {
     secret:"secretcode",
